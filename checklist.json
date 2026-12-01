@@ -1,0 +1,1199 @@
+{
+  "domains": {
+    "AC": {
+      "en": "Access Control & Identity Management",
+      "ar": "التحكم في الوصول وإدارة الهوية"
+    },
+    "NW": {
+      "en": "Network & Infrastructure Security",
+      "ar": "أمن الشبكات والبنية التحتية"
+    },
+    "DP": {
+      "en": "Data Protection & Encryption",
+      "ar": "حماية البيانات والتشفير"
+    },
+    "VM": {
+      "en": "Asset & Vulnerability Management",
+      "ar": "إدارة الأصول والثغرات"
+    },
+    "LM": {
+      "en": "Logging & Monitoring",
+      "ar": "السجلات والمراقبة"
+    },
+    "IR": {
+      "en": "Incident Response & Business Continuity",
+      "ar": "الاستجابة للحوادث واستمرارية الأعمال"
+    },
+    "VR": {
+      "en": "Vendor & Supply Chain Risk",
+      "ar": "مخاطر الموردين وسلسلة التوريد"
+    },
+    "SA": {
+      "en": "Security Awareness & Training",
+      "ar": "التوعية والتدريب الأمني"
+    }
+  },
+  "items": [
+    {
+      "id": "AC-01",
+      "domain": {
+        "en": "Access Control & Identity Management",
+        "ar": "التحكم في الوصول وإدارة الهوية"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "8.4.2",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "8.4.3",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.AA-03",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Users, services, and hardware are authenticated",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.5",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "Immediate",
+      "tldr": {
+        "en": "MFA is required for every access into the cardholder data environment (CDE) and for all remote access.",
+        "ar": "يجب تطبيق المصادقة متعددة العوامل على كل دخول إلى بيئة بيانات حاملي البطاقات وعلى كل وصول عن بُعد."
+      },
+      "question": {
+        "en": "Is multi-factor authentication enforced for all non-console access into the CDE and for all remote network access, including administrators and third parties?",
+        "ar": "هل تُفرض المصادقة متعددة العوامل على كل وصول غير مباشر إلى بيئة بيانات حاملي البطاقات وعلى كل وصول عن بُعد، بما في ذلك المسؤولون والأطراف الخارجية؟"
+      },
+      "actions": {
+        "en": [
+          "Review identity-provider / VPN configuration exports to confirm MFA is enforced, not optional.",
+          "Sample 5 admin and 5 vendor accounts and observe a live login to confirm a second factor is requested.",
+          "Identify any exception lists or legacy protocols that bypass MFA and plan their removal.",
+          "Enhancement: move high-privilege users to phishing-resistant MFA (FIDO2 / hardware keys)."
+        ],
+        "ar": [
+          "مراجعة إعدادات مزود الهوية والشبكة الافتراضية الخاصة للتأكد من أن المصادقة متعددة العوامل إلزامية وليست اختيارية.",
+          "اختيار 5 حسابات مسؤولين و5 حسابات موردين وملاحظة عملية تسجيل دخول فعلية للتأكد من طلب عامل ثانٍ.",
+          "تحديد أي قوائم استثناء أو بروتوكولات قديمة تتجاوز المصادقة متعددة العوامل ووضع خطة لإزالتها.",
+          "تحسين: نقل المستخدمين ذوي الصلاحيات العالية إلى مصادقة مقاومة للتصيد (FIDO2 / مفاتيح عتادية)."
+        ]
+      },
+      "justification": {
+        "en": "Stolen passwords are the most common entry point for payment-data breaches; MFA blocks most credential-based attacks on the systems that hold card data.",
+        "ar": "كلمات المرور المسروقة هي أكثر نقاط الدخول شيوعاً في اختراقات بيانات الدفع، والمصادقة متعددة العوامل توقف معظم الهجمات القائمة على بيانات الاعتماد."
+      },
+      "owner": {
+        "en": "IAM Team / CISO",
+        "ar": "فريق إدارة الهوية / مدير أمن المعلومات"
+      }
+    },
+    {
+      "id": "AC-02",
+      "domain": {
+        "en": "Access Control & Identity Management",
+        "ar": "التحكم في الوصول وإدارة الهوية"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "7.2.4",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "8.2.5",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "8.2.6",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.AA-05",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "5.18",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "1-2 Weeks",
+      "tldr": {
+        "en": "User access is reviewed regularly, and leavers and inactive accounts are disabled promptly.",
+        "ar": "تتم مراجعة صلاحيات المستخدمين دورياً، وتُعطَّل حسابات المغادرين والحسابات غير النشطة فوراً."
+      },
+      "question": {
+        "en": "How often are user accounts and privileges reviewed, and how quickly are accounts of terminated or inactive users disabled?",
+        "ar": "كم مرة تتم مراجعة حسابات المستخدمين وصلاحياتهم، وما مدى سرعة تعطيل حسابات الموظفين المنتهية خدمتهم أو غير النشطين؟"
+      },
+      "actions": {
+        "en": [
+          "Obtain the last two access-review sign-offs and confirm they are within the required interval.",
+          "Reconcile an HR leavers list for the last quarter against active accounts in AD and core banking.",
+          "Run a report of accounts with no login in 90+ days and confirm they are disabled or justified.",
+          "Enhancement: automate deprovisioning from the HR system (joiner-mover-leaver workflow)."
+        ],
+        "ar": [
+          "الحصول على آخر توقيعين لمراجعة الصلاحيات والتأكد من أنهما ضمن الفترة المطلوبة.",
+          "مطابقة قائمة المغادرين من الموارد البشرية للربع الأخير مع الحسابات النشطة في الدليل النشط والنظام المصرفي الأساسي.",
+          "استخراج تقرير بالحسابات التي لم تسجل دخولاً منذ أكثر من 90 يوماً والتأكد من تعطيلها أو وجود مبرر لها.",
+          "تحسين: أتمتة إلغاء الصلاحيات من نظام الموارد البشرية (سير عمل الالتحاق والنقل والمغادرة)."
+        ]
+      },
+      "justification": {
+        "en": "Orphaned and excessive accounts are a classic insider-fraud and breach path in banks; they also expose the bank to audit findings.",
+        "ar": "الحسابات اليتيمة أو ذات الصلاحيات الزائدة مسار تقليدي للاحتيال الداخلي والاختراق في البنوك، كما تعرّض البنك لملاحظات التدقيق."
+      },
+      "owner": {
+        "en": "IAM Team / HR",
+        "ar": "فريق إدارة الهوية / الموارد البشرية"
+      }
+    },
+    {
+      "id": "AC-03",
+      "domain": {
+        "en": "Access Control & Identity Management",
+        "ar": "التحكم في الوصول وإدارة الهوية"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "7.2.2",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.AA-05",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.2",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "1-2 Weeks",
+      "tldr": {
+        "en": "Privileged access follows least privilege and is tightly controlled.",
+        "ar": "تخضع الصلاحيات المميزة لمبدأ الحد الأدنى من الصلاحيات وتُدار بإحكام."
+      },
+      "question": {
+        "en": "Are administrator and privileged accounts limited to those who need them, separated from daily-use accounts, and controlled through a privileged access management (PAM) process?",
+        "ar": "هل تقتصر حسابات المسؤولين والحسابات المميزة على من يحتاجونها، ومنفصلة عن حسابات الاستخدام اليومي، وتُدار عبر عملية لإدارة الوصول المميز؟"
+      },
+      "actions": {
+        "en": [
+          "List all members of Domain Admins, database DBA roles and core-banking super-user roles; justify each.",
+          "Confirm admins use separate accounts for privileged tasks.",
+          "Check whether privileged sessions are vaulted, time-limited and recorded."
+        ],
+        "ar": [
+          "حصر جميع أعضاء مجموعات مسؤولي النطاق وأدوار مديري قواعد البيانات والمستخدمين الخارقين في النظام المصرفي، وتبرير كل منهم.",
+          "التأكد من أن المسؤولين يستخدمون حسابات منفصلة للمهام المميزة.",
+          "التحقق من أن الجلسات المميزة محفوظة في خزنة ومحدودة زمنياً ومسجلة."
+        ]
+      },
+      "justification": {
+        "en": "A single compromised admin account can give an attacker full control over payment systems and the ability to cover their tracks.",
+        "ar": "حساب مسؤول واحد مخترق قد يمنح المهاجم سيطرة كاملة على أنظمة الدفع والقدرة على إخفاء آثاره."
+      },
+      "owner": {
+        "en": "IT Operations / IAM Team",
+        "ar": "عمليات تقنية المعلومات / فريق إدارة الهوية"
+      }
+    },
+    {
+      "id": "NW-01",
+      "domain": {
+        "en": "Network & Infrastructure Security",
+        "ar": "أمن الشبكات والبنية التحتية"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "1.3.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "1.3.2",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.IR-01",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Networks and environments are protected from unauthorized logical access and usage",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.22",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "1-2 Weeks",
+      "tldr": {
+        "en": "The cardholder data environment is segmented from the rest of the network.",
+        "ar": "بيئة بيانات حاملي البطاقات معزولة عن بقية الشبكة."
+      },
+      "question": {
+        "en": "Is inbound and outbound traffic to the CDE restricted to only what is necessary, and has the segmentation been tested?",
+        "ar": "هل حركة البيانات الواردة والصادرة من وإلى بيئة بيانات حاملي البطاقات مقتصرة على الضروري فقط، وهل تم اختبار هذا العزل؟"
+      },
+      "actions": {
+        "en": [
+          "Review the network diagram and data-flow diagram for card data and confirm they are current.",
+          "Inspect firewall rules at the CDE boundary for 'any/any' or undocumented rules.",
+          "Request the latest segmentation penetration-test report."
+        ],
+        "ar": [
+          "مراجعة مخطط الشبكة ومخطط تدفق بيانات البطاقات والتأكد من أنهما محدّثان.",
+          "فحص قواعد الجدار الناري على حدود البيئة بحثاً عن قواعد مفتوحة بالكامل أو غير موثقة.",
+          "طلب أحدث تقرير لاختبار اختراق العزل الشبكي."
+        ]
+      },
+      "justification": {
+        "en": "Without segmentation, one infected branch workstation can reach payment systems; segmentation also limits the scope (and cost) of PCI compliance.",
+        "ar": "بدون العزل يمكن لجهاز مصاب واحد في أحد الفروع الوصول إلى أنظمة الدفع، كما يقلل العزل نطاق الامتثال وتكلفته."
+      },
+      "owner": {
+        "en": "Network Team",
+        "ar": "فريق الشبكات"
+      }
+    },
+    {
+      "id": "NW-02",
+      "domain": {
+        "en": "Network & Infrastructure Security",
+        "ar": "أمن الشبكات والبنية التحتية"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "1.2.7",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.20",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "Medium",
+      "urgency": "1-3 Months",
+      "tldr": {
+        "en": "Firewall and router rule sets are reviewed periodically.",
+        "ar": "تتم مراجعة قواعد الجدران النارية والموجهات بشكل دوري."
+      },
+      "question": {
+        "en": "Are configurations of firewalls and other network security controls reviewed at the required interval, with evidence of the review and removal of unused rules?",
+        "ar": "هل تتم مراجعة إعدادات الجدران النارية وضوابط أمن الشبكة الأخرى في الفترة المطلوبة، مع وجود دليل على المراجعة وإزالة القواعد غير المستخدمة؟"
+      },
+      "actions": {
+        "en": [
+          "Obtain the last two rule-review records with reviewer sign-off.",
+          "Check that each rule has a business owner and justification.",
+          "Identify rules with zero hits in the last 6 months and plan their removal."
+        ],
+        "ar": [
+          "الحصول على آخر سجلين لمراجعة القواعد موقّعين من المراجع.",
+          "التأكد من أن لكل قاعدة مالكاً ومبرراً عملياً.",
+          "تحديد القواعد التي لم تُستخدم خلال الأشهر الستة الماضية ووضع خطة لإزالتها."
+        ]
+      },
+      "justification": {
+        "en": "Rule sets drift over time; stale 'temporary' rules often become the gap an attacker uses.",
+        "ar": "تتراكم القواعد مع الوقت، وكثيراً ما تصبح القواعد \"المؤقتة\" القديمة الثغرة التي يستغلها المهاجم."
+      },
+      "owner": {
+        "en": "Network Team",
+        "ar": "فريق الشبكات"
+      }
+    },
+    {
+      "id": "DP-01",
+      "domain": {
+        "en": "Data Protection & Encryption",
+        "ar": "حماية البيانات والتشفير"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "3.5.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.DS-01",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "The confidentiality, integrity, and availability of data-at-rest are protected",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.24",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "Immediate",
+      "tldr": {
+        "en": "Card numbers (PAN) are unreadable wherever they are stored.",
+        "ar": "أرقام البطاقات غير قابلة للقراءة أينما خُزّنت."
+      },
+      "question": {
+        "en": "Wherever the primary account number (PAN) is stored — databases, files, backups, logs — is it rendered unreadable (e.g., strong encryption, tokenization, truncation or hashing)?",
+        "ar": "أينما يُخزَّن رقم الحساب الأساسي للبطاقة — في قواعد البيانات أو الملفات أو النسخ الاحتياطية أو السجلات — هل يُجعل غير قابل للقراءة (مثل التشفير القوي أو الترميز أو الاقتطاع أو التجزئة)؟"
+      },
+      "actions": {
+        "en": [
+          "Run a card-data discovery scan across file shares and databases to find unprotected PANs.",
+          "Review the encryption method and key-management procedure for each PAN store.",
+          "Check application and debug logs for full PANs."
+        ],
+        "ar": [
+          "تشغيل فحص لاكتشاف بيانات البطاقات على مجلدات المشاركة وقواعد البيانات للعثور على أرقام غير محمية.",
+          "مراجعة طريقة التشفير وإجراءات إدارة المفاتيح لكل مخزن للبيانات.",
+          "فحص سجلات التطبيقات وسجلات التصحيح بحثاً عن أرقام بطاقات كاملة."
+        ]
+      },
+      "justification": {
+        "en": "If stored card numbers are readable, any database leak becomes a direct card-fraud event with fines, card reissuance costs and reputational damage.",
+        "ar": "إذا كانت أرقام البطاقات المخزنة مقروءة فإن أي تسريب لقاعدة البيانات يتحول مباشرة إلى احتيال بالبطاقات مع غرامات وتكاليف إعادة إصدار وضرر بالسمعة."
+      },
+      "owner": {
+        "en": "Data Security Team / DBAs",
+        "ar": "فريق أمن البيانات / مديرو قواعد البيانات"
+      }
+    },
+    {
+      "id": "DP-02",
+      "domain": {
+        "en": "Data Protection & Encryption",
+        "ar": "حماية البيانات والتشفير"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "3.3.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "Immediate",
+      "tldr": {
+        "en": "Sensitive authentication data (CVV, full track, PIN block) is never kept after authorization.",
+        "ar": "لا يتم الاحتفاظ ببيانات المصادقة الحساسة (رمز التحقق، بيانات الشريط، كتلة الرقم السري) بعد التفويض."
+      },
+      "question": {
+        "en": "Can you demonstrate that sensitive authentication data is not retained after authorization, even in encrypted form?",
+        "ar": "هل يمكنكم إثبات أن بيانات المصادقة الحساسة لا يتم الاحتفاظ بها بعد التفويض، حتى بصيغة مشفرة؟"
+      },
+      "actions": {
+        "en": [
+          "Review transaction-flow design to see where CVV/track data is handled and deleted.",
+          "Search databases, logs and message queues for CVV-like and track-data patterns.",
+          "Confirm that payment-application vendors certify no SAD storage."
+        ],
+        "ar": [
+          "مراجعة تصميم تدفق المعاملات لمعرفة أين تتم معالجة رمز التحقق وبيانات الشريط وحذفها.",
+          "البحث في قواعد البيانات والسجلات وطوابير الرسائل عن أنماط تشبه رمز التحقق وبيانات الشريط.",
+          "التأكد من أن موردي تطبيقات الدفع يقرّون بعدم تخزين بيانات المصادقة الحساسة."
+        ]
+      },
+      "justification": {
+        "en": "Stored CVV or track data lets criminals clone cards or commit card-not-present fraud; this is one of the most serious PCI violations.",
+        "ar": "تخزين رمز التحقق أو بيانات الشريط يمكّن المجرمين من استنساخ البطاقات أو الاحتيال دون وجود البطاقة، وهو من أخطر مخالفات المعيار."
+      },
+      "owner": {
+        "en": "Payments Application Team",
+        "ar": "فريق تطبيقات الدفع"
+      }
+    },
+    {
+      "id": "DP-03",
+      "domain": {
+        "en": "Data Protection & Encryption",
+        "ar": "حماية البيانات والتشفير"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "4.2.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.DS-02",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "The confidentiality, integrity, and availability of data-in-transit are protected",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.24",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "1-2 Weeks",
+      "tldr": {
+        "en": "Card data is encrypted with strong cryptography in transit over public networks.",
+        "ar": "تُشفَّر بيانات البطاقات بتشفير قوي أثناء نقلها عبر الشبكات العامة."
+      },
+      "question": {
+        "en": "Is strong cryptography (e.g., TLS 1.2 or higher with trusted certificates) used everywhere PAN travels over open, public networks, including APIs to processors and mobile apps?",
+        "ar": "هل يُستخدم تشفير قوي (مثل TLS 1.2 أو أعلى مع شهادات موثوقة) في كل مكان ينتقل فيه رقم البطاقة عبر شبكات عامة مفتوحة، بما في ذلك الواجهات البرمجية مع المعالجين وتطبيقات الهاتف؟"
+      },
+      "actions": {
+        "en": [
+          "Scan public endpoints for TLS versions and weak cipher suites.",
+          "Review the certificate inventory for expired or self-signed certificates.",
+          "Confirm card data is never sent via email or chat tools."
+        ],
+        "ar": [
+          "فحص النقاط العامة لمعرفة إصدارات TLS ومجموعات التشفير الضعيفة.",
+          "مراجعة جرد الشهادات بحثاً عن شهادات منتهية أو موقّعة ذاتياً.",
+          "التأكد من عدم إرسال بيانات البطاقات عبر البريد الإلكتروني أو أدوات المحادثة."
+        ]
+      },
+      "justification": {
+        "en": "Unencrypted or weakly encrypted traffic can be intercepted, exposing card data and customer credentials.",
+        "ar": "يمكن اعتراض حركة البيانات غير المشفرة أو ضعيفة التشفير، مما يكشف بيانات البطاقات وبيانات اعتماد العملاء."
+      },
+      "owner": {
+        "en": "Network Team / Application Security",
+        "ar": "فريق الشبكات / أمن التطبيقات"
+      }
+    },
+    {
+      "id": "VM-01",
+      "domain": {
+        "en": "Asset & Vulnerability Management",
+        "ar": "إدارة الأصول والثغرات"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.5.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "ID.AM-01",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Inventories of hardware managed by the organization are maintained",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "ID.AM-02",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Inventories of software, services, and systems managed by the organization are maintained",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "5.9",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "Medium",
+      "urgency": "1-3 Months",
+      "tldr": {
+        "en": "A complete inventory of in-scope hardware and software is maintained.",
+        "ar": "يوجد جرد كامل ومحدّث للأجهزة والبرمجيات ضمن النطاق."
+      },
+      "question": {
+        "en": "Do you maintain an up-to-date inventory of all hardware, software and services in scope for PCI DSS, including owners and function?",
+        "ar": "هل تحتفظون بجرد محدّث لجميع الأجهزة والبرمجيات والخدمات ضمن نطاق المعيار، مع تحديد المالك والوظيفة؟"
+      },
+      "actions": {
+        "en": [
+          "Compare the CMDB against a network discovery scan to find unknown devices.",
+          "Confirm each asset has an owner and a data-classification tag.",
+          "Define how often the inventory is reconciled."
+        ],
+        "ar": [
+          "مقارنة قاعدة بيانات إدارة الإعدادات مع فحص اكتشاف الشبكة للعثور على أجهزة غير معروفة.",
+          "التأكد من أن لكل أصل مالكاً وتصنيفاً للبيانات.",
+          "تحديد عدد مرات مطابقة الجرد."
+        ]
+      },
+      "justification": {
+        "en": "You cannot patch, monitor or protect assets you don't know exist; the inventory underpins every other control.",
+        "ar": "لا يمكن تحديث أو مراقبة أو حماية أصول لا تعرف بوجودها، فالجرد أساس جميع الضوابط الأخرى."
+      },
+      "owner": {
+        "en": "IT Asset Management",
+        "ar": "إدارة أصول تقنية المعلومات"
+      }
+    },
+    {
+      "id": "VM-02",
+      "domain": {
+        "en": "Asset & Vulnerability Management",
+        "ar": "إدارة الأصول والثغرات"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "6.3.3",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.PS-02",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Software is maintained, replaced, and removed commensurate with risk",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.8",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "1-2 Weeks",
+      "tldr": {
+        "en": "Critical security patches are installed within one month of release.",
+        "ar": "تُثبَّت التحديثات الأمنية الحرجة خلال شهر من صدورها."
+      },
+      "question": {
+        "en": "What is your patching SLA for critical vulnerabilities, and can you show evidence that critical patches were applied within it on in-scope systems?",
+        "ar": "ما هو اتفاق مستوى الخدمة لديكم لتحديث الثغرات الحرجة، وهل يمكنكم تقديم دليل على تطبيقها ضمنه على الأنظمة داخل النطاق؟"
+      },
+      "actions": {
+        "en": [
+          "Pull patch-compliance reports for servers, workstations and network devices.",
+          "Sample 3 critical advisories from the last quarter and trace their deployment dates.",
+          "Review the exception process for systems that cannot be patched (compensating controls)."
+        ],
+        "ar": [
+          "استخراج تقارير الامتثال للتحديثات للخوادم ومحطات العمل وأجهزة الشبكة.",
+          "اختيار 3 تنبيهات حرجة من الربع الأخير وتتبع تواريخ تطبيقها.",
+          "مراجعة إجراءات الاستثناء للأنظمة التي لا يمكن تحديثها (الضوابط التعويضية)."
+        ]
+      },
+      "justification": {
+        "en": "Attackers weaponize known vulnerabilities within days; delayed patching is a leading root cause of bank breaches and ransomware.",
+        "ar": "يستغل المهاجمون الثغرات المعروفة خلال أيام، والتأخر في التحديث من أبرز أسباب اختراقات البنوك وبرامج الفدية."
+      },
+      "owner": {
+        "en": "IT Operations",
+        "ar": "عمليات تقنية المعلومات"
+      }
+    },
+    {
+      "id": "VM-03",
+      "domain": {
+        "en": "Asset & Vulnerability Management",
+        "ar": "إدارة الأصول والثغرات"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "11.3.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "11.3.2",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "11.4.3",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "ID.RA-01",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Vulnerabilities in assets are identified, validated, and recorded",
+          "verified": false
+        }
+      ],
+      "risk": "Medium",
+      "urgency": "1-3 Months",
+      "tldr": {
+        "en": "Regular internal and external vulnerability scans and penetration tests are performed.",
+        "ar": "تُجرى فحوصات دورية للثغرات داخلياً وخارجياً واختبارات اختراق."
+      },
+      "question": {
+        "en": "Are internal and external vulnerability scans performed at least quarterly (external by an Approved Scanning Vendor), and is an external penetration test done at least annually?",
+        "ar": "هل تُجرى فحوصات الثغرات الداخلية والخارجية مرة كل ثلاثة أشهر على الأقل (الخارجية بواسطة مزود فحص معتمد)، وهل يُجرى اختبار اختراق خارجي سنوياً على الأقل؟"
+      },
+      "actions": {
+        "en": [
+          "Collect the last four quarterly scan reports and ASV passing results.",
+          "Confirm high-risk findings were rescanned after remediation.",
+          "Review the latest penetration-test report and the status of its findings."
+        ],
+        "ar": [
+          "جمع تقارير الفحص للأرباع الأربعة الأخيرة ونتائج النجاح من مزود الفحص المعتمد.",
+          "التأكد من إعادة فحص النتائج عالية الخطورة بعد معالجتها.",
+          "مراجعة أحدث تقرير لاختبار الاختراق وحالة ملاحظاته."
+        ]
+      },
+      "justification": {
+        "en": "Scanning and testing find weaknesses before attackers do and give management evidence that remediation actually worked.",
+        "ar": "يكشف الفحص والاختبار نقاط الضعف قبل المهاجمين، ويقدّم للإدارة دليلاً على نجاح المعالجة."
+      },
+      "owner": {
+        "en": "Security Operations / Vulnerability Management",
+        "ar": "العمليات الأمنية / إدارة الثغرات"
+      }
+    },
+    {
+      "id": "LM-01",
+      "domain": {
+        "en": "Logging & Monitoring",
+        "ar": "السجلات والمراقبة"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "10.2.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "10.4.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.PS-04",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Log records are generated and made available for continuous monitoring",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "DE.CM-01",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Networks and network services are monitored to find potentially adverse events",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.15",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.16",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "1-2 Weeks",
+      "tldr": {
+        "en": "Security logs are collected centrally and reviewed every day.",
+        "ar": "تُجمع السجلات الأمنية مركزياً وتُراجع يومياً."
+      },
+      "question": {
+        "en": "Are audit logs enabled on all in-scope systems, sent to a central SIEM, and reviewed at least daily for security events?",
+        "ar": "هل سجلات التدقيق مفعّلة على جميع الأنظمة داخل النطاق، وتُرسل إلى نظام مركزي لإدارة المعلومات والأحداث الأمنية، وتُراجع يومياً على الأقل؟"
+      },
+      "actions": {
+        "en": [
+          "Compare the asset inventory with SIEM log sources to find systems not sending logs.",
+          "Review a sample of the SOC's daily review tickets or alert records.",
+          "Confirm use cases exist for failed logins, privilege changes and log deletion."
+        ],
+        "ar": [
+          "مقارنة جرد الأصول بمصادر السجلات في النظام المركزي لاكتشاف الأنظمة التي لا ترسل سجلات.",
+          "مراجعة عينة من تذاكر المراجعة اليومية أو سجلات التنبيهات لدى مركز العمليات الأمنية.",
+          "التأكد من وجود حالات استخدام لمحاولات الدخول الفاشلة وتغيير الصلاحيات وحذف السجلات."
+        ]
+      },
+      "justification": {
+        "en": "Breaches in banks often go undetected for months; daily log review shortens attacker dwell time and is needed for forensics.",
+        "ar": "كثيراً ما تبقى الاختراقات في البنوك غير مكتشفة لأشهر، والمراجعة اليومية للسجلات تقلل مدة بقاء المهاجم وهي ضرورية للتحقيق الجنائي."
+      },
+      "owner": {
+        "en": "SOC",
+        "ar": "مركز العمليات الأمنية"
+      }
+    },
+    {
+      "id": "LM-02",
+      "domain": {
+        "en": "Logging & Monitoring",
+        "ar": "السجلات والمراقبة"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "10.5.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.15",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "Medium",
+      "urgency": "1-3 Months",
+      "tldr": {
+        "en": "Audit logs are retained long enough for investigations.",
+        "ar": "يُحتفظ بسجلات التدقيق لمدة كافية للتحقيقات."
+      },
+      "question": {
+        "en": "How long are audit logs retained, how much is immediately available for analysis, and how are logs protected from tampering?",
+        "ar": "ما مدة الاحتفاظ بسجلات التدقيق، وما المقدار المتاح فوراً للتحليل، وكيف تُحمى السجلات من التلاعب؟"
+      },
+      "actions": {
+        "en": [
+          "Check SIEM and archive retention settings against the policy.",
+          "Attempt to retrieve a log from 11 months ago to prove it is restorable.",
+          "Verify write-once storage or integrity monitoring on log stores."
+        ],
+        "ar": [
+          "التحقق من إعدادات الاحتفاظ في النظام المركزي والأرشيف ومطابقتها مع السياسة.",
+          "محاولة استرجاع سجل من قبل 11 شهراً لإثبات إمكانية استعادته.",
+          "التحقق من وجود تخزين غير قابل للتعديل أو مراقبة سلامة مخازن السجلات."
+        ]
+      },
+      "justification": {
+        "en": "Investigations and regulators often need to look back months; missing or altered logs make it impossible to determine what was stolen.",
+        "ar": "تحتاج التحقيقات والجهات الرقابية غالباً للعودة لأشهر سابقة، وغياب السجلات أو تعديلها يجعل تحديد ما سُرق مستحيلاً."
+      },
+      "owner": {
+        "en": "SOC / IT Operations",
+        "ar": "مركز العمليات الأمنية / عمليات تقنية المعلومات"
+      }
+    },
+    {
+      "id": "IR-01",
+      "domain": {
+        "en": "Incident Response & Business Continuity",
+        "ar": "الاستجابة للحوادث واستمرارية الأعمال"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.10.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.10.2",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "RS.MA-01",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "5.24",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "5.26",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "1-2 Weeks",
+      "tldr": {
+        "en": "A documented incident response plan exists and is tested at least annually.",
+        "ar": "توجد خطة موثقة للاستجابة للحوادث وتُختبر سنوياً على الأقل."
+      },
+      "question": {
+        "en": "Do you have an incident response plan covering card-data compromise — including roles, card-brand and regulator notification, and containment — and when was it last tested?",
+        "ar": "هل لديكم خطة للاستجابة للحوادث تغطي اختراق بيانات البطاقات — بما في ذلك الأدوار وإبلاغ شركات البطاقات والجهات الرقابية والاحتواء — ومتى تم اختبارها آخر مرة؟"
+      },
+      "actions": {
+        "en": [
+          "Review the plan for named roles, contact lists and notification timelines.",
+          "Obtain the report from the last tabletop exercise and its lessons learned.",
+          "Confirm third parties (forensics firm, processor) are included in the plan."
+        ],
+        "ar": [
+          "مراجعة الخطة للتأكد من وجود أدوار محددة وقوائم اتصال ومهل زمنية للإبلاغ.",
+          "الحصول على تقرير آخر تمرين محاكاة والدروس المستفادة منه.",
+          "التأكد من تضمين الأطراف الخارجية (شركة التحقيق الجنائي، المعالج) في الخطة."
+        ]
+      },
+      "justification": {
+        "en": "A tested plan cuts response time and losses during a breach and helps the bank meet notification obligations.",
+        "ar": "الخطة المُختبرة تقلل زمن الاستجابة والخسائر أثناء الاختراق وتساعد البنك على الوفاء بالتزامات الإبلاغ."
+      },
+      "owner": {
+        "en": "CISO / Incident Response Team",
+        "ar": "مدير أمن المعلومات / فريق الاستجابة للحوادث"
+      }
+    },
+    {
+      "id": "IR-02",
+      "domain": {
+        "en": "Incident Response & Business Continuity",
+        "ar": "الاستجابة للحوادث واستمرارية الأعمال"
+      },
+      "standards": [
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.DS-11",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Backups of data are created, protected, maintained, and tested",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "RC.RP-01",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "The recovery portion of the incident response plan is executed once initiated from the incident response process",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "8.13",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "5.30",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "High",
+      "urgency": "1-2 Weeks",
+      "tldr": {
+        "en": "Backups of critical banking systems are protected and restore-tested.",
+        "ar": "النسخ الاحتياطية للأنظمة المصرفية الحرجة محمية ويتم اختبار استعادتها."
+      },
+      "question": {
+        "en": "Are backups of core banking and payment systems kept offline or immutable, and when did you last perform a full restore test against your recovery time objective?",
+        "ar": "هل النسخ الاحتياطية للنظام المصرفي الأساسي وأنظمة الدفع محفوظة بشكل منفصل أو غير قابلة للتعديل، ومتى أجريتم آخر اختبار استعادة كامل مقارنة بهدف زمن الاستعادة؟"
+      },
+      "actions": {
+        "en": [
+          "Review backup schedules and confirm at least one copy is offline/immutable.",
+          "Obtain the last restore-test report and compare actual time to the RTO.",
+          "Confirm backup admin credentials are separate from domain credentials."
+        ],
+        "ar": [
+          "مراجعة جداول النسخ الاحتياطي والتأكد من وجود نسخة واحدة على الأقل منفصلة أو غير قابلة للتعديل.",
+          "الحصول على آخر تقرير لاختبار الاستعادة ومقارنة الزمن الفعلي بهدف زمن الاستعادة.",
+          "التأكد من أن بيانات اعتماد مسؤول النسخ الاحتياطي منفصلة عن بيانات اعتماد النطاق."
+        ]
+      },
+      "justification": {
+        "en": "Ransomware targets backups first; untested backups often fail exactly when a bank needs to restore services.",
+        "ar": "تستهدف برامج الفدية النسخ الاحتياطية أولاً، والنسخ غير المختبرة كثيراً ما تفشل عندما يحتاج البنك لاستعادة خدماته."
+      },
+      "owner": {
+        "en": "IT Operations / Business Continuity",
+        "ar": "عمليات تقنية المعلومات / استمرارية الأعمال"
+      }
+    },
+    {
+      "id": "VR-01",
+      "domain": {
+        "en": "Vendor & Supply Chain Risk",
+        "ar": "مخاطر الموردين وسلسلة التوريد"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.8.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.8.2",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "GV.SC-05",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "5.20",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "Medium",
+      "urgency": "1-3 Months",
+      "tldr": {
+        "en": "All service providers handling card data are listed and bound by written security agreements.",
+        "ar": "جميع مقدمي الخدمات الذين يتعاملون مع بيانات البطاقات مدرجون وملزمون باتفاقيات أمنية مكتوبة."
+      },
+      "question": {
+        "en": "Do you keep a list of all third-party service providers that store, process or could affect card data, and do written agreements state their security responsibilities?",
+        "ar": "هل تحتفظون بقائمة بجميع مقدمي الخدمات الخارجيين الذين يخزّنون أو يعالجون أو قد يؤثرون على بيانات البطاقات، وهل تحدد الاتفاقيات المكتوبة مسؤولياتهم الأمنية؟"
+      },
+      "actions": {
+        "en": [
+          "Obtain the third-party service provider list and compare it to accounts-payable vendors.",
+          "Sample 3 contracts and check for security, breach-notification and audit clauses.",
+          "Create a responsibility matrix (bank vs. provider) for each provider."
+        ],
+        "ar": [
+          "الحصول على قائمة مقدمي الخدمات الخارجيين ومقارنتها مع الموردين في الحسابات الدائنة.",
+          "اختيار 3 عقود والتحقق من وجود بنود الأمن والإبلاغ عن الاختراق والتدقيق.",
+          "إعداد مصفوفة مسؤوليات (البنك مقابل المزود) لكل مزود."
+        ]
+      },
+      "justification": {
+        "en": "Many payment breaches start at a vendor; without contracts the bank has no leverage to enforce security or get timely notice.",
+        "ar": "تبدأ كثير من اختراقات الدفع لدى أحد الموردين، وبدون عقود لا يملك البنك وسيلة لفرض الأمن أو الحصول على إبلاغ سريع."
+      },
+      "owner": {
+        "en": "Procurement / Vendor Risk",
+        "ar": "المشتريات / إدارة مخاطر الموردين"
+      }
+    },
+    {
+      "id": "VR-02",
+      "domain": {
+        "en": "Vendor & Supply Chain Risk",
+        "ar": "مخاطر الموردين وسلسلة التوريد"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.8.4",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "GV.SC-07",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "5.22",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "Medium",
+      "urgency": "1-3 Months",
+      "tldr": {
+        "en": "Service providers' security compliance is monitored at least annually.",
+        "ar": "تتم متابعة امتثال مقدمي الخدمات أمنياً سنوياً على الأقل."
+      },
+      "question": {
+        "en": "How do you monitor each service provider's PCI DSS compliance status, and how often?",
+        "ar": "كيف تتابعون حالة امتثال كل مزود خدمة لمعيار أمان بيانات صناعة بطاقات الدفع، وبأي وتيرة؟"
+      },
+      "actions": {
+        "en": [
+          "Collect current Attestations of Compliance (AOCs) for critical providers.",
+          "Flag providers with expired AOCs or open findings.",
+          "Tier vendors by risk and set review frequency per tier."
+        ],
+        "ar": [
+          "جمع شهادات الامتثال السارية لمقدمي الخدمات الحرجين.",
+          "تحديد المزودين الذين انتهت شهاداتهم أو لديهم ملاحظات مفتوحة.",
+          "تصنيف الموردين حسب المخاطر وتحديد وتيرة المراجعة لكل فئة."
+        ]
+      },
+      "justification": {
+        "en": "A vendor that was compliant at onboarding may not be today; ongoing monitoring catches drift before it becomes a breach.",
+        "ar": "قد لا يكون المورد الملتزم عند التعاقد ملتزماً اليوم، والمتابعة المستمرة تكشف التراجع قبل أن يتحول إلى اختراق."
+      },
+      "owner": {
+        "en": "Vendor Risk",
+        "ar": "إدارة مخاطر الموردين"
+      }
+    },
+    {
+      "id": "SA-01",
+      "domain": {
+        "en": "Security Awareness & Training",
+        "ar": "التوعية والتدريب الأمني"
+      },
+      "standards": [
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.6.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.6.3",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "PCI DSS v4.0.1",
+          "control": "12.6.3.1",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "text": "",
+          "verified": false
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "control": "PR.AT-01",
+          "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+          "text": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
+          "verified": false
+        },
+        {
+          "framework": "ISO/IEC 27001:2022 Annex A",
+          "control": "6.3",
+          "url": "https://www.iso.org/standard/27001",
+          "text": "",
+          "verified": false
+        }
+      ],
+      "risk": "Medium",
+      "urgency": "1-3 Months",
+      "tldr": {
+        "en": "All staff receive security awareness training, including phishing.",
+        "ar": "يتلقى جميع الموظفين تدريباً على التوعية الأمنية بما في ذلك التصيد الاحتيالي."
+      },
+      "question": {
+        "en": "Do all personnel receive security awareness training on hire and at least annually, including phishing and social engineering, and is completion tracked?",
+        "ar": "هل يتلقى جميع الموظفين تدريباً على التوعية الأمنية عند التعيين وسنوياً على الأقل، بما في ذلك التصيد والهندسة الاجتماعية، وهل تتم متابعة الإكمال؟"
+      },
+      "actions": {
+        "en": [
+          "Get training-completion rates per department and list overdue staff.",
+          "Review results of the latest phishing simulation and repeat-clickers.",
+          "Confirm branch and call-center staff get training on vishing and customer impersonation."
+        ],
+        "ar": [
+          "الحصول على نسب إكمال التدريب لكل إدارة وقائمة المتأخرين.",
+          "مراجعة نتائج آخر محاكاة للتصيد والموظفين المتكرر نقرهم.",
+          "التأكد من تدريب موظفي الفروع ومركز الاتصال على التصيد الصوتي وانتحال صفة العملاء."
+        ]
+      },
+      "justification": {
+        "en": "Phishing and social engineering are the top initial-access methods against banks; trained staff are a key detection layer.",
+        "ar": "التصيد والهندسة الاجتماعية هما أكثر وسائل الدخول الأولي شيوعاً ضد البنوك، والموظفون المدرَّبون طبقة كشف أساسية."
+      },
+      "owner": {
+        "en": "HR / Security Awareness Lead",
+        "ar": "الموارد البشرية / مسؤول التوعية الأمنية"
+      }
+    }
+  ]
+}
