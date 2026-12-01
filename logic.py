@@ -1,4 +1,3 @@
-"""Data loading, scoring and report building. No Streamlit imports so it can be tested alone."""
 import csv
 import io
 import json
