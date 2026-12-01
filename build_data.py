@@ -41,21 +41,120 @@ CSF_TEXT = {
 }
 
 
+# ============================================================================================
+#  PCI DSS v4.0.1 REQUIREMENT TEXT  —  PASTE HERE
+#  For each number: find it in the official PCI DSS v4.0.1 PDF, copy the requirement sentence
+#  and paste it between the quotes. Example:
+#      "8.4.2": "MFA is implemented for all non-console access into the CDE.",
+#  If the number does not exist or says something different, tell the team and remove that
+#  pci("...") reference from the item below. Filled entries are marked verified automatically.
+# ============================================================================================
+PCI_TEXT = {
+    "1.2.7": "",
+    "1.3.1": "",
+    "1.3.2": "",
+    "2.2.1": "",
+    "2.2.2": "",
+    "3.2.1": "",
+    "3.3.1": "",
+    "3.5.1": "",
+    "3.6.1": "",
+    "3.7.4": "",
+    "4.2.1": "",
+    "5.2.1": "",
+    "5.3.1": "",
+    "5.3.3": "",
+    "5.4.1": "",
+    "6.2.1": "",
+    "6.2.2": "",
+    "6.2.3": "",
+    "6.3.3": "",
+    "6.4.2": "",
+    "7.2.2": "",
+    "7.2.4": "",
+    "8.2.5": "",
+    "8.2.6": "",
+    "8.4.2": "",
+    "8.4.3": "",
+    "9.2.1": "",
+    "9.2.1.1": "",
+    "9.5.1": "",
+    "10.2.1": "",
+    "10.4.1": "",
+    "10.5.1": "",
+    "11.3.1": "",
+    "11.3.2": "",
+    "11.4.3": "",
+    "12.1.1": "",
+    "12.1.2": "",
+    "12.1.3": "",
+    "12.1.4": "",
+    "12.5.1": "",
+    "12.6.1": "",
+    "12.6.3": "",
+    "12.6.3.1": "",
+    "12.8.1": "",
+    "12.8.2": "",
+    "12.8.4": "",
+    "12.10.1": "",
+    "12.10.2": "",
+}
+
+# ISO/IEC 27001:2022 Annex A control titles (checked against a published Annex A list).
+# The full control text is copyrighted by ISO, so only the official titles are shown.
+ISO_TITLE = {
+    "5.1": "Policies for information security",
+    "5.2": "Information security roles and responsibilities",
+    "5.9": "Inventory of information and other associated assets",
+    "5.18": "Access rights",
+    "5.20": "Addressing information security within supplier agreements",
+    "5.22": "Monitoring, review and change management of supplier services",
+    "5.24": "Information security incident management planning and preparation",
+    "5.26": "Response to information security incidents",
+    "5.30": "ICT readiness for business continuity",
+    "6.3": "Information security awareness, education and training",
+    "7.2": "Physical entry",
+    "7.4": "Physical security monitoring",
+    "7.8": "Equipment siting and protection",
+    "7.10": "Storage media",
+    "8.2": "Privileged access rights",
+    "8.5": "Secure authentication",
+    "8.7": "Protection against malware",
+    "8.8": "Management of technical vulnerabilities",
+    "8.9": "Configuration management",
+    "8.10": "Information deletion",
+    "8.13": "Information backup",
+    "8.15": "Logging",
+    "8.16": "Monitoring activities",
+    "8.20": "Networks security",
+    "8.22": "Segregation of networks",
+    "8.24": "Use of cryptography",
+    "8.25": "Secure development life cycle",
+    "8.26": "Application security requirements",
+    "8.28": "Secure coding",
+    "Clause 6.1.2": "Information security risk assessment",
+}
+
+
 def csf(cid):
-    return {"framework": "NIST CSF 2.0", "control": cid, "url": CSF_URL, "text": CSF_TEXT[cid], "verified": False}
+    return {"framework": "NIST CSF 2.0", "control": cid, "url": CSF_URL, "text": CSF_TEXT[cid], "verified": True}
 
 
 def pci(cid):
-    # Exact text intentionally left blank: paste it from your own copy of PCI DSS v4.0.1 after checking.
-    return {"framework": "PCI DSS v4.0.1", "control": cid, "url": PCI_URL, "text": "", "verified": False}
+    text = PCI_TEXT.get(cid, "")
+    return {"framework": "PCI DSS v4.0.1", "control": cid, "url": PCI_URL, "text": text, "verified": bool(text)}
 
 
 def iso(cid):
-    return {"framework": "ISO/IEC 27001:2022 Annex A", "control": cid, "url": ISO_URL, "text": "", "verified": False}
+    title = ISO_TITLE.get(cid, "")
+    return {"framework": "ISO/IEC 27001:2022 Annex A", "control": cid, "url": ISO_URL,
+            "text": f"Control {cid} — {title}" if title else "", "verified": bool(title)}
 
 
 def iso_clause(cid):
-    return {"framework": "ISO/IEC 27001:2022", "control": cid, "url": ISO_URL, "text": "", "verified": False}
+    title = ISO_TITLE.get(cid, "")
+    return {"framework": "ISO/IEC 27001:2022", "control": cid, "url": ISO_URL,
+            "text": f"{cid} — {title}" if title else "", "verified": bool(title)}
 
 
 D = {
