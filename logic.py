@@ -61,12 +61,22 @@ def label(kind, value, lang):
     return LABELS[kind][value][lang]
 
 
-def load_data(path=DATA_PATH):
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+def load_data():
+    """Reads the items straight from tools/build_data.py, so editing that one file is enough."""
+    import importlib.util
+    src = Path(__file__).parent / "tools" / "build_data.py"
+    spec = importlib.util.spec_from_file_location("build_data", src)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    data = {"domains": mod.D, "items": mod.ITEMS}
+    ids = [it["id"] for it in data["items"]]
+    dupes = {i for i in ids if ids.count(i) > 1}
+    assert not dupes, f"Duplicate item IDs: {dupes}"
     for it in data["items"]:
         assert it["risk"] in RISK_SCORE, f"{it['id']}: bad risk {it['risk']}"
         assert it["urgency"] in URGENCY_SCORE, f"{it['id']}: bad urgency {it['urgency']}"
+        assert len(it["actions"]["en"]) == len(it["actions"]["ar"]), f"{it['id']}: EN/AR action counts differ"
+        assert it["domain"] in data["domains"].values(), f"{it['id']}: unknown domain"
     return data
 
 

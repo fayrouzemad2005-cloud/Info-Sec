@@ -16,12 +16,7 @@ RISK_ICON = {"High": "🔴", "Medium": "🟠", "Low": "🟢"}
 RISK_COLOR = {"High": "red", "Medium": "orange", "Low": "green"}
 
 
-@st.cache_data
-def get_data():
-    return load_data()
-
-
-data = get_data()
+data = load_data()  # reads tools/build_data.py on every run, so GitHub edits show up immediately
 ITEMS = data["items"]
 DOMAINS = data["domains"]  # ordered dict: code -> {en, ar}
 
