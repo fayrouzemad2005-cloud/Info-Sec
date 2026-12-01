@@ -1,6 +1,3 @@
-"""Generates data/checklist.json. Edit items here (or edit the JSON directly) and re-run:
-    python tools/build_data.py
-"""
 import json
 from pathlib import Path
 
@@ -40,15 +37,6 @@ CSF_TEXT = {
     "ID.RA-05": "Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization",
 }
 
-
-# ============================================================================================
-#  PCI DSS v4.0.1 REQUIREMENT TEXT  —  PASTE HERE
-#  For each number: find it in the official PCI DSS v4.0.1 PDF, copy the requirement sentence
-#  and paste it between the quotes. Example:
-#      "8.4.2": "MFA is implemented for all non-console access into the CDE.",
-#  If the number does not exist or says something different, tell the team and remove that
-#  pci("...") reference from the item below. Filled entries are marked verified automatically.
-# ============================================================================================
 PCI_TEXT = {
     "1.2.7": "Configurations of NSCs are reviewed at least once every six months to confirm they are relevant and effective. (PCI DSS v4.0.1, PDF page 53)",
     "1.3.1": "Inbound traffic to the CDE is restricted as follows: • To only traffic that is necessary. • All other traffic is specifically denied. (PCI DSS v4.0.1, PDF page 55)",
@@ -100,8 +88,6 @@ PCI_TEXT = {
     "12.10.2": "At least once every 12 months, the security incident response plan is: • Reviewed and the content is updated as needed. • Tested, including all elements listed in Requirement 12.10.1. (PCI DSS v4.0.1, PDF page 332)",
 }
 
-# ISO/IEC 27001:2022 Annex A control titles (checked against a published Annex A list).
-# The full control text is copyrighted by ISO, so only the official titles are shown.
 ISO_TITLE = {
     "5.1": "Policies for information security",
     "5.2": "Information security roles and responsibilities",
@@ -135,27 +121,22 @@ ISO_TITLE = {
     "Clause 6.1.2": "Information security risk assessment",
 }
 
-
 def csf(cid):
     return {"framework": "NIST CSF 2.0", "control": cid, "url": CSF_URL, "text": CSF_TEXT[cid], "verified": True}
-
 
 def pci(cid):
     text = PCI_TEXT.get(cid, "")
     return {"framework": "PCI DSS v4.0.1", "control": cid, "url": PCI_URL, "text": text, "verified": bool(text)}
-
 
 def iso(cid):
     title = ISO_TITLE.get(cid, "")
     return {"framework": "ISO/IEC 27001:2022 Annex A", "control": cid, "url": ISO_URL,
             "text": f"Control {cid} — {title}" if title else "", "verified": bool(title)}
 
-
 def iso_clause(cid):
     title = ISO_TITLE.get(cid, "")
     return {"framework": "ISO/IEC 27001:2022", "control": cid, "url": ISO_URL,
             "text": f"{cid} — {title}" if title else "", "verified": bool(title)}
-
 
 D = {
     "GV": {"en": "Governance, Policy & Risk Management", "ar": "الحوكمة والسياسات وإدارة المخاطر"},
@@ -172,14 +153,12 @@ D = {
     "PH": {"en": "Physical Security", "ar": "الأمن المادي"},
 }
 
-
 def item(id, dom, standards, risk, urgency, tldr, question, actions, justification, owner):
     return {
         "id": id, "domain": D[dom], "standards": standards, "risk": risk, "urgency": urgency,
         "tldr": tldr, "question": question, "actions": actions,
         "justification": justification, "owner": owner,
     }
-
 
 ITEMS = [
     item("AC-01", "AC", [pci("8.4.2"), pci("8.4.3"), csf("PR.AA-03"), iso("8.5")], "High", "Immediate",
@@ -456,7 +435,6 @@ ITEMS = [
           "ar": "التصيد والهندسة الاجتماعية هما أكثر وسائل الدخول الأولي شيوعاً ضد البنوك، والموظفون المدرَّبون طبقة كشف أساسية."},
          {"en": "HR / Security Awareness Lead", "ar": "الموارد البشرية / مسؤول التوعية الأمنية"}),
 
-    # ===================== NEW: Governance, Policy & Risk Management =====================
     item("GV-01", "GV", [pci("12.1.1"), pci("12.1.2"), csf("GV.PO-01"), csf("GV.PO-02"), iso("5.1")], "Medium", "1-3 Months",
          {"en": "An approved information security policy exists and is reviewed at least once a year.",
           "ar": "توجد سياسة معتمدة لأمن المعلومات وتتم مراجعتها مرة واحدة سنوياً على الأقل."},
@@ -502,7 +480,6 @@ ITEMS = [
           "ar": "تقييم المخاطر هو الطريقة التي يحدد بها البنك أين تُنفق ميزانية الأمن المحدودة، وبدونه يتبع الإنفاق الآراء لا المخاطر."},
          {"en": "Risk Management / CISO", "ar": "إدارة المخاطر / مدير أمن المعلومات"}),
 
-    # ===================== NEW: Secure Configuration & Software Development =====================
     item("SD-01", "SD", [pci("2.2.1"), pci("2.2.2"), csf("PR.PS-01"), iso("8.9")], "High", "1-2 Weeks",
          {"en": "Systems are hardened to a standard and vendor default passwords are changed.",
           "ar": "الأنظمة مُحصَّنة وفق معيار موحّد، وكلمات المرور الافتراضية من المورّد مُغيَّرة."},
@@ -563,7 +540,6 @@ ITEMS = [
           "ar": "المطورون المدرَّبون ينتجون ثغرات أقل مما يخفض تكلفة إصلاحها لاحقاً، والمخاطرة أقل لوجود مراجعة الشيفرة وجدار الحماية."},
          {"en": "Application Development", "ar": "تطوير التطبيقات"}),
 
-    # ===================== NEW: Malware & Endpoint Protection =====================
     item("MP-01", "MP", [pci("5.2.1"), pci("5.3.1"), csf("DE.CM-09"), iso("8.7")], "High", "1-2 Weeks",
          {"en": "Anti-malware is installed, up to date and active on all systems at risk.",
           "ar": "برامج مكافحة البرمجيات الخبيثة مثبتة ومحدثة وفعّالة على جميع الأنظمة المعرضة للخطر."},
@@ -609,7 +585,6 @@ ITEMS = [
           "ar": "قد تُدخل وحدات USB برمجيات خبيثة أو تُخرج البيانات، والمخاطرة أقل من الهجمات عبر الشبكة لذا جُدولت لاحقاً."},
          {"en": "IT Operations", "ar": "عمليات تقنية المعلومات"}),
 
-    # ===================== NEW: Physical Security =====================
     item("PH-01", "PH", [pci("9.2.1"), csf("PR.AA-06"), iso("7.2")], "Medium", "1-3 Months",
          {"en": "Physical access to data centres and server rooms is restricted and logged.",
           "ar": "الوصول المادي إلى مراكز البيانات وغرف الخوادم مقيّد ومسجَّل."},
@@ -655,7 +630,6 @@ ITEMS = [
           "ar": "أجهزة النسخ المثبتة على قارئات البطاقات تسرق بيانات البطاقات مباشرة من العملاء، وهي طريقة احتيال شائعة."},
          {"en": "Branch Operations / Card Services", "ar": "عمليات الفروع / خدمات البطاقات"}),
 
-    # ===================== NEW items in existing Data Protection domain =====================
     item("DP-04", "DP", [pci("3.6.1"), pci("3.7.4"), iso("8.24")], "Medium", "1-3 Months",
          {"en": "Encryption keys are protected and changed at the end of their cryptoperiod.",
           "ar": "مفاتيح التشفير محمية وتُغيَّر عند انتهاء فترة صلاحيتها."},
