@@ -1,6 +1,3 @@
-"""Interactive bilingual cybersecurity audit checklist (Banking & Payments).
-Run locally:  streamlit run app.py
-"""
 import json
 from datetime import date
 
@@ -33,8 +30,6 @@ def reset_widgets():
     for k in [k for k in st.session_state if str(k).startswith("w_")]:
         del st.session_state[k]
 
-
-# ---------- sidebar ----------
 with st.sidebar:
     lang_choice = st.radio("Language / اللغة", ["English", "العربية"], horizontal=True)
     lang = "ar" if lang_choice == "العربية" else "en"
@@ -74,7 +69,6 @@ with st.sidebar:
         unverified = sum(1 for it in ITEMS for s in it["standards"] if not s.get("verified"))
         st.warning(f"{unverified} {t('unverified', lang)}")
 
-# ---------- styling ----------
 if lang == "ar":
     st.markdown("""<style>
       [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {direction: rtl; text-align: right;}
@@ -87,7 +81,6 @@ if client:
 
 tab_check, tab_report, tab_method = st.tabs([t("tab_check", lang), t("tab_report", lang), t("tab_method", lang)])
 
-# ---------- checklist ----------
 with tab_check:
     shown = 0
     for code, dom in DOMAINS.items():
@@ -140,7 +133,6 @@ with tab_check:
     if shown == 0:
         st.info(t("nothing", lang) if done_count < len(ITEMS) else t("all_done", lang))
 
-# ---------- prioritized report ----------
 with tab_report:
     rows = unresolved_report(ITEMS, st.session_state.done, st.session_state.adone, st.session_state.notes, lang)
     st.caption(t("report_intro", lang))
@@ -170,7 +162,6 @@ with tab_report:
             if r["notes"]:
                 st.caption(f"{t('notes', lang)}: {r['notes']}")
 
-# ---------- method ----------
 with tab_method:
     if lang == "en":
         st.markdown("""
