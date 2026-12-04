@@ -9,7 +9,7 @@ from logic import (RISK_SCORE, URGENCY_SCORE, label, load_data, report_csv,
 
 st.set_page_config(page_title="Cybersecurity Audit Checklist", page_icon="🛡️", layout="wide")
 
-RISK_ICON = {"High": "🔴", "Medium": "🟠", "Low": "🟢"}
+RISK_ICON = {"High": "High", "Medium": "Meduim", "Low": "Low"}
 RISK_COLOR = {"High": "red", "Medium": "orange", "Low": "green"}
 
 
