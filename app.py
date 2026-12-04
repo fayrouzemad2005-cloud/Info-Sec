@@ -118,7 +118,7 @@ with tab_check:
                 st.markdown(f"**{t('standards', lang)}**")
                 cols = st.columns(3)
                 for n, s in enumerate(it["standards"]):
-                    with cols[n % 3].popover(f"📖 {s['framework']} — {s['control']}", use_container_width=True):
+                    with cols[n % 3].popover(f" {s['framework']} — {s['control']}", use_container_width=True):
                         st.markdown(f"**{s['framework']} · {s['control']}**")
                         if s.get("text"):
                             st.markdown(f"> {s['text']}")
