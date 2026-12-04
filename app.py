@@ -92,7 +92,7 @@ with tab_check:
         n_done = sum(1 for it in dom_items if st.session_state.done.get(it["id"]))
         if not dom_items:
             continue
-        st.subheader(f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ✅")
+        st.subheader(f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ")
         for it in visible:
             shown += 1
             iid = it["id"]
