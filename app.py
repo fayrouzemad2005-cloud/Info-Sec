@@ -7,7 +7,7 @@ import streamlit as st
 from logic import (RISK_SCORE, URGENCY_SCORE, label, load_data, report_csv,
                    report_markdown, score, t, unresolved_report)
 
-st.set_page_config(page_title="Cybersecurity Audit Checklist", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="Cybersecurity Audit Checklist", layout="wide")
 
 RISK_ICON = {"High": "High", "Medium": "Meduim", "Low": "Low"}
 RISK_COLOR = {"High": "red", "Medium": "orange", "Low": "green"}
