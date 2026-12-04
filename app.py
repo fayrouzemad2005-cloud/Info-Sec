@@ -75,7 +75,7 @@ if lang == "ar":
       [data-testid="stExpander"] summary {direction: rtl;}
     </style>""", unsafe_allow_html=True)
 
-st.title("🛡️ " + t("title", lang))
+st.title(t("title", lang))
 if client:
     st.caption(f"{t('client', lang)}: **{client}** · {date.today():%Y-%m-%d}")
 
