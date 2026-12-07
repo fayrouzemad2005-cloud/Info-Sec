@@ -1,6 +1,3 @@
-"""Interactive bilingual cybersecurity audit checklist (Banking & Payments).
-Run locally:  streamlit run app.py
-"""
 import json
 from datetime import date
 
@@ -10,9 +7,9 @@ import streamlit as st
 from logic import (RISK_SCORE, URGENCY_SCORE, label, load_data, report_csv,
                    report_markdown, score, t, unresolved_report)
 
-st.set_page_config(page_title="Cybersecurity Audit Checklist", page_icon="🛡️", layout="wide")
+st.set_page_config(page_title="Cybersecurity Audit Checklist", layout="wide")
 
-RISK_ICON = {"High": "🔴", "Medium": "🟠", "Low": "🟢"}
+RISK_ICON = {"High": "High", "Medium": "Meduim", "Low": "Low"}
 RISK_COLOR = {"High": "red", "Medium": "orange", "Low": "green"}
 
 
@@ -20,7 +17,6 @@ data = load_data()  # reads tools/build_data.py on every run, so GitHub edits sh
 ITEMS = data["items"]
 DOMAINS = data["domains"]  # ordered dict: code -> {en, ar}
 
-# ---------- state (kept outside widget keys so hidden items don't lose their values) ----------
 for store in ("done", "adone", "notes"):
     st.session_state.setdefault(store, {})
 
@@ -34,7 +30,6 @@ def reset_widgets():
         del st.session_state[k]
 
 
-# ---------- sidebar ----------
 with st.sidebar:
     lang_choice = st.radio("Language / اللغة", ["English", "العربية"], horizontal=True)
     lang = "ar" if lang_choice == "العربية" else "en"
@@ -74,20 +69,18 @@ with st.sidebar:
         unverified = sum(1 for it in ITEMS for s in it["standards"] if not s.get("verified"))
         st.warning(f"{unverified} {t('unverified', lang)}")
 
-# ---------- styling ----------
 if lang == "ar":
     st.markdown("""<style>
       [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {direction: rtl; text-align: right;}
       [data-testid="stExpander"] summary {direction: rtl;}
     </style>""", unsafe_allow_html=True)
 
-st.title("🛡️ " + t("title", lang))
+st.title( t("title", lang))
 if client:
     st.caption(f"{t('client', lang)}: **{client}** · {date.today():%Y-%m-%d}")
 
 tab_check, tab_report, tab_method = st.tabs([t("tab_check", lang), t("tab_report", lang), t("tab_method", lang)])
 
-# ---------- checklist ----------
 with tab_check:
     shown = 0
     for code, dom in DOMAINS.items():
@@ -99,7 +92,7 @@ with tab_check:
         n_done = sum(1 for it in dom_items if st.session_state.done.get(it["id"]))
         if not dom_items:
             continue
-        st.subheader(f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ✅")
+        st.subheader(f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ")
         for it in visible:
             shown += 1
             iid = it["id"]
@@ -140,7 +133,6 @@ with tab_check:
     if shown == 0:
         st.info(t("nothing", lang) if done_count < len(ITEMS) else t("all_done", lang))
 
-# ---------- prioritized report ----------
 with tab_report:
     rows = unresolved_report(ITEMS, st.session_state.done, st.session_state.adone, st.session_state.notes, lang)
     st.caption(t("report_intro", lang))
@@ -170,7 +162,6 @@ with tab_report:
             if r["notes"]:
                 st.caption(f"{t('notes', lang)}: {r['notes']}")
 
-# ---------- method ----------
 with tab_method:
     if lang == "en":
         st.markdown("""
