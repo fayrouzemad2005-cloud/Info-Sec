@@ -1,9 +1,6 @@
 import csv
 import io
-import json
 from pathlib import Path
-
-DATA_PATH = Path(__file__).parent / "data" / "checklist.json"
 
 RISK_SCORE = {"High": 3, "Medium": 2, "Low": 1}
 URGENCY_SCORE = {"Immediate": 3, "1-2 Weeks": 2, "1-3 Months": 1}
@@ -17,8 +14,6 @@ LABELS = {
 
 UI = {
     "title": {"en": "Cybersecurity Audit Checklist — Banking & Payments", "ar": "قائمة تدقيق الأمن السيبراني — البنوك والمدفوعات"},
-    "client": {"en": "Client organization", "ar": "الجهة العميلة"},
-    "lang": {"en": "Language", "ar": "اللغة"},
     "filters": {"en": "Filters", "ar": "التصفية"},
     "domain": {"en": "Domain", "ar": "المجال"},
     "risk": {"en": "Risk / Severity", "ar": "الخطورة"},
@@ -27,7 +22,6 @@ UI = {
     "progress": {"en": "Items satisfied", "ar": "البنود المستوفاة"},
     "tab_check": {"en": "Checklist", "ar": "قائمة التدقيق"},
     "tab_report": {"en": "Prioritized report", "ar": "التقرير حسب الأولوية"},
-    "tab_method": {"en": "Method & standards", "ar": "المنهجية والمعايير"},
     "question": {"en": "Audit question", "ar": "سؤال التدقيق"},
     "actions": {"en": "Associated action items", "ar": "الإجراءات المرتبطة"},
     "justification": {"en": "Justification", "ar": "المبرر"},
@@ -36,17 +30,12 @@ UI = {
     "satisfied": {"en": "Item satisfied (agreed with client)", "ar": "البند مستوفى (بالاتفاق مع العميل)"},
     "notes": {"en": "Interview notes / evidence seen", "ar": "ملاحظات المقابلة / الأدلة المقدمة"},
     "open_source": {"en": "Open standard", "ar": "فتح المعيار"},
-    "no_text": {"en": "⚠ Exact requirement text not added yet — paste it from the official standard.",
-                "ar": "⚠ لم يُضف نص المتطلب بعد — انسخه من المعيار الرسمي."},
-    "unverified": {"en": "references not yet verified by team", "ar": "مراجع لم يتحقق منها الفريق بعد"},
     "report_intro": {"en": "Unresolved items ordered from highest to lowest priority (score = risk × urgency).",
                      "ar": "البنود غير المستوفاة مرتبة من الأعلى إلى الأدنى أولوية (الدرجة = الخطورة × الأولوية الزمنية)."},
     "all_done": {"en": "All items are satisfied — no open action items.", "ar": "جميع البنود مستوفاة — لا توجد إجراءات مفتوحة."},
     "score": {"en": "Score", "ar": "الدرجة"},
     "dl_csv": {"en": "Download report (CSV)", "ar": "تنزيل التقرير (CSV)"},
     "dl_md": {"en": "Download report (Markdown)", "ar": "تنزيل التقرير (Markdown)"},
-    "save": {"en": "Save session progress", "ar": "حفظ تقدم الجلسة"},
-    "load": {"en": "Resume a saved session", "ar": "استئناف جلسة محفوظة"},
     "open_actions": {"en": "Open action items", "ar": "الإجراءات المفتوحة"},
     "nothing": {"en": "No items match the current filters.", "ar": "لا توجد بنود تطابق التصفية الحالية."},
 }
@@ -61,7 +50,6 @@ def label(kind, value, lang):
 
 
 def load_data():
-    """Reads the items straight from tools/build_data.py, so editing that one file is enough."""
     import importlib.util
     src = Path(__file__).parent / "tools" / "build_data.py"
     spec = importlib.util.spec_from_file_location("build_data", src)
@@ -118,12 +106,11 @@ def report_csv(rows, lang):
         w.writerow([n, r["id"], r["domain"], r["summary"], label("risk", r["risk"], lang),
                     label("urgency", r["urgency"], lang), r["score"], r["owner"], r["standards"],
                     " | ".join(r["open_actions"]), r["notes"]])
-    return ("﻿" + buf.getvalue()).encode("utf-8")  # BOM so Excel shows Arabic correctly
+    return ("﻿" + buf.getvalue()).encode("utf-8")  # BOM so Excel opens Arabic text correctly
 
 
-def report_markdown(rows, lang, client=""):
-    title = t("tab_report", lang) + (f" — {client}" if client else "")
-    out = [f"# {title}", "", t("report_intro", lang), ""]
+def report_markdown(rows, lang):
+    out = [f"# {t('tab_report', lang)}", "", t("report_intro", lang), ""]
     for n, r in enumerate(rows, 1):
         out.append(f"## {n}. {r['id']} — {r['summary']}")
         out.append(f"- **{t('risk', lang)}:** {label('risk', r['risk'], lang)} | "
