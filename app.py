@@ -57,7 +57,7 @@ with tab_check:
         dom_items.sort(key=lambda it: -score(it))
         visible = [it for it in dom_items if not (hide_done and st.session_state.done.get(it["id"]))]
         n_done = sum(1 for it in dom_items if st.session_state.done.get(it["id"]))
-        st.subheader(f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ")
+        st.subheader('✅'f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ")
 
         for it in visible:
             shown += 1
