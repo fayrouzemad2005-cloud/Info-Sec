@@ -5,14 +5,13 @@ from logic import RISK_SCORE, label, load_data, report_csv, report_markdown, sco
 
 st.set_page_config(page_title="Cybersecurity Audit Checklist", layout="wide")
 
-RISK_ICON = {"High": "🔴", "Medium": "🟠", "Low": "🟢"}
+RISK_ICON = {"High": "High", "Medium": "Meduim", "Low": "Low"}
 RISK_COLOR = {"High": "red", "Medium": "orange", "Low": "green"}
 
 data = load_data()
 ITEMS = data["items"]
 DOMAINS = data["domains"]
 
-# progress is stored separately from the widgets so hidden items keep their state
 for store in ("done", "adone", "notes"):
     st.session_state.setdefault(store, {})
 
@@ -21,7 +20,6 @@ def sync(store, key, widget_key):
     st.session_state[store][key] = st.session_state[widget_key]
 
 
-# sidebar
 with st.sidebar:
     lang_choice = st.radio("Language / اللغة", ["English", "العربية"], horizontal=True)
     lang = "ar" if lang_choice == "العربية" else "en"
@@ -38,7 +36,6 @@ with st.sidebar:
                                format_func=lambda r: label("risk", r, lang), key=f"f_risk_{lang}")
     hide_done = st.toggle(t("hide_done", lang), value=True)
 
-# right-to-left layout for Arabic
 if lang == "ar":
     st.markdown("""<style>
       [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {direction: rtl; text-align: right;}
@@ -49,7 +46,6 @@ st.title(t("title", lang))
 
 tab_check, tab_report = st.tabs([t("tab_check", lang), t("tab_report", lang)])
 
-# checklist
 with tab_check:
     shown = 0
     for code, dom in DOMAINS.items():
@@ -61,13 +57,13 @@ with tab_check:
         dom_items.sort(key=lambda it: -score(it))
         visible = [it for it in dom_items if not (hide_done and st.session_state.done.get(it["id"]))]
         n_done = sum(1 for it in dom_items if st.session_state.done.get(it["id"]))
-        st.subheader(f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ✅")
+        st.subheader(f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ")
 
         for it in visible:
             shown += 1
             iid = it["id"]
             is_done = st.session_state.done.get(iid, False)
-            head = f"{'✅' if is_done else RISK_ICON[it['risk']]} **{iid}** — {it['tldr'][lang]}"
+            head = f"{if is_done else RISK_ICON[it['risk']]} **{iid}** — {it['tldr'][lang]}"
             with st.expander(head):
                 c1, c2, c3 = st.columns(3)
                 c1.markdown(f"**{t('risk', lang)}:** :{RISK_COLOR[it['risk']]}[{label('risk', it['risk'], lang)}]")
@@ -101,7 +97,6 @@ with tab_check:
     if shown == 0:
         st.info(t("nothing", lang) if done_count < len(ITEMS) else t("all_done", lang))
 
-# prioritized report of unresolved items
 with tab_report:
     rows = unresolved_report(ITEMS, st.session_state.done, st.session_state.adone, st.session_state.notes, lang)
     st.caption(t("report_intro", lang))
