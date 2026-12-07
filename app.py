@@ -86,7 +86,7 @@ with tab_check:
                 st.markdown(f"**{t('standards', lang)}**")
                 cols = st.columns(3)
                 for n, s in enumerate(it["standards"]):
-                             with cols[n % 3].popover(f"{s['framework']} - {s['control']}", use_container_width=True):
+                    with cols[n % 3].popover(f"{s['framework']} - {s['control']}", use_container_width=True):
                         st.markdown(f"**{s['framework']} \u00b7 {s['control']}**")
                         st.markdown(f"> {s['text']}")
                         st.link_button(t("open_source", lang), s["url"])
