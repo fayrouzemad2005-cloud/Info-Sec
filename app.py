@@ -23,8 +23,8 @@ def sync(store, key, widget_key):
 
 
 with st.sidebar:
-    lang_choice = st.radio("Language / \u0627\u0644\u0644\u063a\u0629", ["English", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"], horizontal=True)
-    lang = "ar" if lang_choice == "\u0627\u0644\u0639\u0631\u0628\u064a\u0629" else "en"
+    lang_choice = st.radio("Language / اللغة", ["English", "العربية"], horizontal=True)
+    lang = "ar" if lang_choice == "العربية" else "en"
 
     done_count = sum(1 for it in ITEMS if st.session_state.done.get(it["id"]))
     st.metric(t("progress", lang), f"{done_count} / {len(ITEMS)}")
