@@ -1,21 +1,18 @@
-import json
-from datetime import date
-
 import pandas as pd
 import streamlit as st
 
-from logic import (RISK_SCORE, URGENCY_SCORE, label, load_data, report_csv,
-                   report_markdown, score, t, unresolved_report)
+from logic import RISK_SCORE, label, load_data, report_csv, report_markdown, score, t, unresolved_report
 
 st.set_page_config(page_title="Cybersecurity Audit Checklist", layout="wide")
 
-RISK_ICON = {"High": "High", "Medium": "Meduim", "Low": "Low"}
+RISK_ICON = {"High": "High", "Medium": "Medium", "Low": "Low"}
+DONE_ICON = "\u2705"
 RISK_COLOR = {"High": "red", "Medium": "orange", "Low": "green"}
 
 
-data = load_data()  # reads tools/build_data.py on every run, so GitHub edits show up immediately
+data = load_data()
 ITEMS = data["items"]
-DOMAINS = data["domains"]  # ordered dict: code -> {en, ar}
+DOMAINS = data["domains"]
 
 for store in ("done", "adone", "notes"):
     st.session_state.setdefault(store, {})
@@ -25,16 +22,9 @@ def sync(store, key, widget_key):
     st.session_state[store][key] = st.session_state[widget_key]
 
 
-def reset_widgets():
-    for k in [k for k in st.session_state if str(k).startswith("w_")]:
-        del st.session_state[k]
-
-
 with st.sidebar:
-    lang_choice = st.radio("Language / اللغة", ["English", "العربية"], horizontal=True)
-    lang = "ar" if lang_choice == "العربية" else "en"
-
-    client = st.text_input(t("client", lang), key="client")
+    lang_choice = st.radio("Language / \u0627\u0644\u0644\u063a\u0629", ["English", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"], horizontal=True)
+    lang = "ar" if lang_choice == "\u0627\u0644\u0639\u0631\u0628\u064a\u0629" else "en"
 
     done_count = sum(1 for it in ITEMS if st.session_state.done.get(it["id"]))
     st.metric(t("progress", lang), f"{done_count} / {len(ITEMS)}")
@@ -48,26 +38,6 @@ with st.sidebar:
                                format_func=lambda r: label("risk", r, lang), key=f"f_risk_{lang}")
     hide_done = st.toggle(t("hide_done", lang), value=True)
 
-    st.divider()
-    state_blob = json.dumps({"client": client, "done": st.session_state.done,
-                             "adone": st.session_state.adone, "notes": st.session_state.notes},
-                            ensure_ascii=False, indent=2)
-    st.download_button(t("save", lang), state_blob, file_name=f"audit_session_{date.today()}.json",
-                       mime="application/json")
-    up = st.file_uploader(t("load", lang), type="json")
-    if up is not None and st.session_state.get("loaded_upload") != (up.name, up.size):
-        saved = json.load(up)
-        for store in ("done", "adone", "notes"):
-            st.session_state[store] = saved.get(store, {})
-        st.session_state["loaded_upload"] = (up.name, up.size)
-        reset_widgets()
-        st.rerun()
-
-    team_mode = st.toggle("Team prep mode", value=False,
-                          help="Shows how many standard references are still unverified. Turn off before grading.")
-    if team_mode:
-        unverified = sum(1 for it in ITEMS for s in it["standards"] if not s.get("verified"))
-        st.warning(f"{unverified} {t('unverified', lang)}")
 
 if lang == "ar":
     st.markdown("""<style>
@@ -76,10 +46,8 @@ if lang == "ar":
     </style>""", unsafe_allow_html=True)
 
 st.title( t("title", lang))
-if client:
-    st.caption(f"{t('client', lang)}: **{client}** · {date.today():%Y-%m-%d}")
 
-tab_check, tab_report, tab_method = st.tabs([t("tab_check", lang), t("tab_report", lang), t("tab_method", lang)])
+tab_check, tab_report = st.tabs([t("tab_check", lang), t("tab_report", lang)])
 
 with tab_check:
     shown = 0
@@ -92,12 +60,12 @@ with tab_check:
         n_done = sum(1 for it in dom_items if st.session_state.done.get(it["id"]))
         if not dom_items:
             continue
-        st.subheader(f"{dom[lang]}  ·  {n_done}/{len(dom_items)} ")
+        st.subheader(f"{dom[lang]}  \u00b7  {n_done}/{len(dom_items)} ")
         for it in visible:
             shown += 1
             iid = it["id"]
             is_done = st.session_state.done.get(iid, False)
-            head = f"{'✅' if is_done else RISK_ICON[it['risk']]} **{iid}** — {it['tldr'][lang]}"
+            head = f"{DONE_ICON if is_done else RISK_ICON[it['risk']]} **{iid}** \u2014 {it['tldr'][lang]}"
             with st.expander(head):
                 c1, c2, c3 = st.columns(3)
                 c1.markdown(f"**{t('risk', lang)}:** :{RISK_COLOR[it['risk']]}[{label('risk', it['risk'], lang)}]")
@@ -118,12 +86,9 @@ with tab_check:
                 st.markdown(f"**{t('standards', lang)}**")
                 cols = st.columns(3)
                 for n, s in enumerate(it["standards"]):
-                    with cols[n % 3].popover(f"📖 {s['framework']} — {s['control']}", use_container_width=True):
-                        st.markdown(f"**{s['framework']} · {s['control']}**")
-                        if s.get("text"):
-                            st.markdown(f"> {s['text']}")
-                        else:
-                            st.warning(t("no_text", lang))
+                    with cols[n % 3].popover(f"\U0001f4d6 {s['framework']} \u2014 {s['control']}", use_container_width=True):
+                        st.markdown(f"**{s['framework']} \u00b7 {s['control']}**")
+                        st.markdown(f"> {s['text']}")
                         st.link_button(t("open_source", lang), s["url"])
 
                 st.text_area(t("notes", lang), value=st.session_state.notes.get(iid, ""), key=f"w_n_{iid}",
@@ -141,7 +106,7 @@ with tab_report:
     else:
         df = pd.DataFrame([{
             "#": n, "ID": r["id"], t("domain", lang): r["domain"],
-            t("risk", lang): f"{RISK_ICON[r['risk']]} {label('risk', r['risk'], lang)}",
+            t("risk", lang): label("risk", r["risk"], lang),
             t("urgency", lang): label("urgency", r["urgency"], lang),
             t("score", lang): r["score"], t("owner", lang): r["owner"],
             t("open_actions", lang): len(r["open_actions"]),
@@ -151,44 +116,13 @@ with tab_report:
         d1, d2 = st.columns(2)
         d1.download_button(t("dl_csv", lang), report_csv(rows, lang), file_name="prioritized_action_items.csv",
                            mime="text/csv")
-        d2.download_button(t("dl_md", lang), report_markdown(rows, lang, client),
+        d2.download_button(t("dl_md", lang), report_markdown(rows, lang),
                            file_name="prioritized_action_items.md", mime="text/markdown")
 
         for n, r in enumerate(rows, 1):
-            st.markdown(f"**{n}. {RISK_ICON[r['risk']]} {r['id']} — {r['summary']}**  \n"
-                        f"{label('urgency', r['urgency'], lang)} · {r['owner']} · _{r['standards']}_")
+            st.markdown(f"**{n}. {RISK_ICON[r['risk']]} {r['id']} \u2014 {r['summary']}**  \n"
+                        f"{label('urgency', r['urgency'], lang)} \u00b7 {r['owner']} \u00b7 _{r['standards']}_")
             for a in r["open_actions"]:
                 st.markdown(f"- {a}")
             if r["notes"]:
                 st.caption(f"{t('notes', lang)}: {r['notes']}")
-
-with tab_method:
-    if lang == "en":
-        st.markdown("""
-**Scope.** Card-payment and core-banking environment of the client bank.
-
-**Standards used**
-- **PCI DSS v4.0.1** — mandatory security standard for any organization that stores, processes or transmits payment card data. [PCI SSC Document Library](https://www.pcisecuritystandards.org/document_library/)
-- **NIST Cybersecurity Framework (CSF) 2.0** — outcome-based framework used to map controls to Govern/Identify/Protect/Detect/Respond/Recover. [NIST CSWP 29](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)
-- **ISO/IEC 27001:2022 Annex A** — international ISMS control set. [ISO](https://www.iso.org/standard/27001)
-
-**Prioritization.** Score = Risk (High 3, Medium 2, Low 1) × Urgency (Immediate 3, 1–2 weeks 2, 1–3 months 1). Ties are broken by risk.
-
-**How the session works.** For each item we ask the audit question, request evidence, and agree with the client whether the item is satisfied. Unchecked action items on unsatisfied items form the remediation roadmap in the *Prioritized report* tab.
-""")
-    else:
-        st.markdown("""
-**النطاق.** بيئة بطاقات الدفع والنظام المصرفي الأساسي لدى البنك العميل.
-
-**المعايير المستخدمة**
-- **PCI DSS v4.0.1** — معيار أمان إلزامي لأي جهة تخزّن أو تعالج أو تنقل بيانات بطاقات الدفع. [مكتبة وثائق PCI SSC](https://www.pcisecuritystandards.org/document_library/)
-- **إطار NIST للأمن السيبراني (CSF) 2.0** — إطار قائم على النتائج لربط الضوابط بوظائف الحوكمة والتحديد والحماية والاكتشاف والاستجابة والتعافي. [NIST CSWP 29](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf)
-- **ISO/IEC 27001:2022 الملحق أ** — مجموعة الضوابط الدولية لنظام إدارة أمن المعلومات. [ISO](https://www.iso.org/standard/27001)
-
-**تحديد الأولويات.** الدرجة = الخطورة (مرتفع 3، متوسط 2، منخفض 1) × الأولوية الزمنية (فوري 3، 1–2 أسبوع 2، 1–3 أشهر 1).
-
-**سير الجلسة.** لكل بند نطرح سؤال التدقيق ونطلب الدليل ونتفق مع العميل على استيفاء البند. الإجراءات غير المنجزة في البنود غير المستوفاة تشكّل خارطة المعالجة في تبويب *التقرير حسب الأولوية*.
-""")
-    counts = pd.DataFrame([{t("domain", lang): d[lang],
-                            "#": sum(1 for it in ITEMS if it["domain"]["en"] == d["en"])} for d in DOMAINS.values()])
-    st.dataframe(counts, hide_index=True)
