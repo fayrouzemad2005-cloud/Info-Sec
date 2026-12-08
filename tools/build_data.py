@@ -262,7 +262,7 @@ ITEMS = [
           "ar": "هل يمكنكم إثبات أن بيانات المصادقة الحساسة لا يتم الاحتفاظ بها بعد التفويض، حتى بصيغة مشفرة؟"},
          {"en": ["Review transaction-flow design to see where CVV/track data is handled and deleted.",
                  "Search databases, logs and message queues for CVV-like and track-data patterns.",
-                 "Confirm that payment-application vendors certify no SAD storage."],
+                 "Confirm that payment-application vendors certify no Sensitive Authentication Data storage."],
           "ar": ["مراجعة تصميم تدفق المعاملات لمعرفة أين تتم معالجة رمز التحقق وبيانات الشريط وحذفها.",
                  "البحث في قواعد البيانات والسجلات وطوابير الرسائل عن أنماط تشبه رمز التحقق وبيانات الشريط.",
                  "التأكد من أن موردي تطبيقات الدفع يقرّون بعدم تخزين بيانات المصادقة الحساسة."]},
