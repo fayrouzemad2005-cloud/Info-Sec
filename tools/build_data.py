@@ -243,7 +243,7 @@ ITEMS = [
     item("DP-01", "DP", [pci("3.5.1"), csf("PR.DS-01"), iso("8.24")], "High", "Immediate",
          {"en": "Card numbers (PAN) are unreadable wherever they are stored.",
           "ar": "أرقام البطاقات غير قابلة للقراءة أينما خُزّنت."},
-         {"en": "Wherever the primary account number (PAN) is stored — databases, files, backups, logs — is it rendered unreadable (e.g., strong encryption, tokenization, truncation or hashing)?",
+         {"en": "Wherever the primary account number (PAN) is stored. databases, files, backups, logs, is it rendered unreadable?",
           "ar": "أينما يُخزَّن رقم الحساب الأساسي للبطاقة — في قواعد البيانات أو الملفات أو النسخ الاحتياطية أو السجلات — هل يُجعل غير قابل للقراءة (مثل التشفير القوي أو الترميز أو الاقتطاع أو التجزئة)؟"},
          {"en": ["Run a card-data discovery scan across file shares and databases to find unprotected PANs.",
                  "Review the encryption method and key-management procedure for each PAN store.",
