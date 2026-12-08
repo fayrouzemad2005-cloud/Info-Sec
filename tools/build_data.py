@@ -273,7 +273,7 @@ ITEMS = [
     item("DP-03", "DP", [pci("4.2.1"), csf("PR.DS-02"), iso("8.24")], "High", "1-2 Weeks",
          {"en": "Card data is encrypted with strong cryptography in transit over public networks.",
           "ar": "تُشفَّر بيانات البطاقات بتشفير قوي أثناء نقلها عبر الشبكات العامة."},
-         {"en": "Is strong cryptography (e.g., TLS 1.2 or higher with trusted certificates) used everywhere PAN travels over open, public networks, including APIs to processors and mobile apps?",
+         {"en": "Is strong cryptography used everywhere PAN travels over open, public networks, including APIs to processors and mobile apps?",
           "ar": "هل يُستخدم تشفير قوي (مثل TLS 1.2 أو أعلى مع شهادات موثوقة) في كل مكان ينتقل فيه رقم البطاقة عبر شبكات عامة مفتوحة، بما في ذلك الواجهات البرمجية مع المعالجين وتطبيقات الهاتف؟"},
          {"en": ["Scan public endpoints for TLS versions and weak cipher suites.",
                  "Review the certificate inventory for expired or self-signed certificates.",
